@@ -1,0 +1,130 @@
+<title>AGS Meeting Q&amp;A</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column. Sticky search and tabs; answers as cards, short answer first, detail and links under it. */
+:root{
+  --bg:#f3f2ee;
+  --panel:#ffffff;
+  --sunk:#ebe8e2;
+  --ink:#1c1c1c;
+  --muted:#625e58;
+  --rule:#dcd8d0;
+  --maroon:#661414;
+  --blue:#245a8c;
+  --warn:#9a5b00;
+  --warn-soft:#fbefd9;
+  --sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141312;--panel:#1d1c1a;--sunk:#262421;--ink:#f0ece5;--muted:#aaa39a;--rule:#36332f;--maroon:#e3948a;--blue:#8db9e8;--warn:#f0c070;--warn-soft:#33281a;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141312;--panel:#1d1c1a;--sunk:#262421;--ink:#f0ece5;--muted:#aaa39a;--rule:#36332f;--maroon:#e3948a;--blue:#8db9e8;--warn:#f0c070;--warn-soft:#33281a;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);margin:0;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.wrap{max-width:880px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-block:32px 8px;display:grid;gap:8px}
+.kick{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--maroon)}
+h1{margin:0;font-size:clamp(28px,5vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+.lede{margin:0;color:var(--muted);max-width:62ch}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);padding-block:12px 10px;border-bottom:1px solid var(--rule);display:grid;gap:10px}
+.tabs{display:flex;gap:6px}
+.tab{border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:9px 14px;font:600 14px/1 var(--sans);cursor:pointer;color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--maroon);border-color:var(--maroon);color:var(--panel)}
+.search{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--panel);color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:6px 11px;font:600 13px/1.2 var(--sans);cursor:pointer;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+main{padding-block:16px 64px}
+.list{display:grid;gap:10px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;display:grid;gap:8px;min-width:0}
+.card h2{margin:0;font-size:17px;line-height:1.35}
+.card p{margin:0}
+.more{color:var(--muted);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{font:500 10px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 6px;border-radius:4px;background:var(--sunk);color:var(--muted)}
+.tag.only{background:var(--warn-soft);color:var(--warn)}
+.lnk{font-size:14px;font-weight:600}
+.abcd a,.abcd span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:7px;border:1px solid var(--rule);background:var(--sunk);font-weight:700;text-decoration:none;color:var(--ink)}
+.abcd a:hover{background:var(--maroon);border-color:var(--maroon);color:var(--panel)}
+.abcd span{opacity:.3}
+.count{font:500 12px/1 var(--mono);color:var(--muted)}
+.empty{color:var(--muted);padding:20px 0}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="kick">AGS concepts · management meeting</span>
+    <h1>Questions management may ask</h1>
+    <p class="lede">Short answers to say out loud, with the detail and the page to show under each. The Page finder explains any page in any concept and opens it.</p>
+  </header>
+  <div class="bar">
+    <div class="tabs" role="tablist" aria-label="Views">
+      <button class="tab" role="tab" id="t-questions" aria-selected="true" aria-controls="questions">Questions</button>
+      <button class="tab" role="tab" id="t-pages" aria-selected="false" aria-controls="pages">Page finder</button>
+    </div>
+    <input class="search" id="q" type="search" placeholder="Search, e.g. Fellow, vote, AI, photos" autocomplete="off" aria-label="Search">
+    <div class="chips" id="chips"></div>
+  </div>
+  <main>
+    <p class="count" id="count"></p>
+    <section id="questions" role="tabpanel" aria-labelledby="t-questions"><div class="list" id="qa-list"></div></section>
+    <section id="pages" role="tabpanel" aria-labelledby="t-pages" hidden><div class="list" id="pg-list"></div></section>
+  </main>
+</div>
+
+<script src="qa.js"></script>
+<script src="finder.js"></script>
+<script>
+(function () {
+  const Q = window.AGS_QA, F = window.AGS_FINDER || [];
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const catName = Object.fromEntries(Q.cats.map((c) => [c.id, c.name]));
+  const AREA = { public: 'Public', member: 'Affiliate area', portal: 'Fellow portal', governance: 'Governance', partner: 'Partner', admin: 'Secretariat' };
+  const SRC = { sow: 'Scope of work', bylaws: 'Bylaws', nice: 'Nice to have' };
+  let view = 'questions', filt = { questions: 'all', pages: 'all' };
+  const words = () => $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+
+  function chips() {
+    const opts = view === 'questions' ? [['all', 'All'], ...Q.cats.map((c) => [c.id, c.name])] : [['all', 'All'], ...Object.entries(AREA)];
+    $('chips').innerHTML = opts.map(([k, v]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="${filt[view] === k}">${esc(v)}</button>`).join('');
+  }
+  $('chips').addEventListener('click', (e) => { const t = e.target.closest('.chip'); if (!t) return; filt[view] = t.dataset.k; chips(); render(); });
+
+  const link = (l) => l.url.startsWith('#') ? `<span class="more">In the console: ${esc(l.label)}</span>` : `<a class="lnk" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`;
+  function render() {
+    const w = words();
+    if (view === 'questions') {
+      const rows = Q.qa.filter((x) => (filt.questions === 'all' || x.cat === filt.questions) && w.every((t) => (x.q + ' ' + x.a + ' ' + (x.more || '') + ' ' + catName[x.cat]).toLowerCase().includes(t)));
+      $('count').textContent = rows.length + ' of ' + Q.qa.length + ' questions';
+      $('qa-list').innerHTML = rows.length ? rows.map((x) => `<article class="card"><div class="row"><span class="tag">${esc(catName[x.cat])}</span>${x.only ? '<span class="tag only">Only if asked</span>' : ''}</div><h2>${esc(x.q)}</h2><p>${esc(x.a)}</p>${x.more ? `<p class="more">${esc(x.more)}</p>` : ''}${x.links ? `<div class="row">${x.links.map(link).join(' · ')}</div>` : ''}</article>`).join('') : '<p class="empty">No matching question. Try the Page finder, or a single word such as “vote”.</p>';
+    } else {
+      const named = (x) => w.length && w.every((t) => (x.name + ' ' + x.id).toLowerCase().includes(t)) ? 0 : 1;
+      const rows = F.filter((x) => (filt.pages === 'all' || x.area === filt.pages) && w.every((t) => (x.name + ' ' + x.id + ' ' + x.why + ' ' + x.sow.join(' ') + ' ' + x.bylaws.join(' ')).toLowerCase().includes(t)))
+        .map((x, i) => [x, i]).sort((a, b) => named(a[0]) - named(b[0]) || a[1] - b[1]).map((p) => p[0]);
+      $('count').textContent = rows.length + ' of ' + F.length + ' page types · letters open the page in that concept';
+      $('pg-list').innerHTML = rows.length ? rows.map((x) => `<article class="card"><div class="row"><span class="tag">${esc(AREA[x.area] || x.area)}</span><span class="tag">${esc(SRC[x.source] || x.source)}</span>${x.milestone ? `<span class="tag">Milestone ${x.milestone}</span>` : ''}</div><h2>${esc(x.name)}</h2><p>${esc(x.why)}</p>${(x.sow.length || x.bylaws.length) ? `<p class="more">${esc([...x.sow, ...x.bylaws].join(' · '))}</p>` : ''}${Object.keys(x.notes).length ? `<p class="more">${Object.entries(x.notes).map(([k, v]) => esc(k + ': ' + v)).join(' · ')}</p>` : ''}<div class="row abcd">${['A', 'B', 'C', 'D'].map((L) => x.links[L] ? `<a href="${esc(x.links[L].url)}" target="_blank" rel="noopener" title="Open in concept ${L}${x.links[L].exact ? '' : ' (nearest page)'}">${L}</a>` : `<span title="Not in concept ${L}">${L}</span>`).join('')}</div></article>`).join('') : '<p class="empty">No page matches.</p>';
+    }
+  }
+  function setView(v, push) {
+    view = v === 'pages' ? 'pages' : 'questions';
+    document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.getAttribute('aria-controls') === view)));
+    $('questions').hidden = view !== 'questions';
+    $('pages').hidden = view !== 'pages';
+    $('q').placeholder = view === 'questions' ? 'Search, e.g. Fellow, vote, AI, photos' : 'Find a page, e.g. nominations, verification, podcast';
+    if (push) { try { history.replaceState(null, '', '#' + view); } catch (e) { location.hash = view; } }
+    chips(); render();
+  }
+  document.querySelector('.tabs').addEventListener('click', (e) => { const t = e.target.closest('.tab'); if (t) setView(t.getAttribute('aria-controls'), true); });
+  $('q').addEventListener('input', render);
+  window.addEventListener('hashchange', () => setView(location.hash.slice(1)));
+  setView(location.hash.slice(1));
+})();
+</script>

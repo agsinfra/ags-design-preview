@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AGS Slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a fixed 1920×1080 stage scaled to the window; one slide visible at a time. Neutral frame so no concept is favored. */
+:root{
+  --paper:#f4f3ef;
+  --card:#ffffff;
+  --ink:#1c1c1c;
+  --muted:#5c5955;
+  --rule:#d9d6cf;
+  --maroon:#661414;
+  --maroon-tint:#f3e6e3;
+  --night:#161515;
+  --cream:#fbf3e3;
+  --sand:#e3c28f;
+  --sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#000;overflow:hidden;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+.viewport{position:fixed;inset:0;overflow:hidden}
+.stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--paper);padding:96px 120px;display:flex;flex-direction:column;gap:40px;opacity:0;visibility:hidden;transition:opacity .25s ease}
+.slide.on{opacity:1;visibility:visible}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+.kicker{font:500 26px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--maroon)}
+h1,h2{margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:104px;line-height:1.02;max-width:1500px}
+h2{font-size:72px;line-height:1.06;max-width:1600px}
+p{margin:0}
+.foot{margin-top:auto;font-size:30px;color:var(--muted)}
+.logo{height:88px;width:auto}
+.dark{background:var(--night);color:var(--cream)}
+.dark .kicker{color:var(--sand)}
+.dark .foot{color:#bdb6aa}
+.dark .logo{filter:invert(1)}
+.slide-num{position:absolute;right:48px;bottom:36px;font:500 20px/1 var(--mono);color:var(--muted);opacity:.7}
+.dark .slide-num{color:#bdb6aa}
+
+/* title */
+.title-slide{justify-content:space-between}
+.title-slide .logo{align-self:flex-start}
+.title-slide .sub{font-size:36px;line-height:1.4;color:#d8d0c3;max-width:1400px}
+
+/* outcomes / list */
+.cards{display:grid;gap:28px;grid-template-columns:repeat(3,1fr);margin-top:20px}
+.cards.four{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:2px solid var(--rule);border-radius:20px;padding:40px 44px;display:flex;flex-direction:column;gap:16px}
+.card h3{margin:0;font-size:44px;font-weight:750;letter-spacing:-.01em}
+.card p{font-size:30px;line-height:1.4;color:var(--muted)}
+.card .n{font:500 24px/1 var(--mono);color:var(--maroon)}
+
+/* timeline */
+.tl{margin-top:10px;display:grid;gap:14px}
+.tl-axis,.tl-row{display:grid;grid-template-columns:600px repeat(24,1fr);column-gap:0;align-items:center}
+.tl-axis span{font:500 20px/1 var(--mono);color:var(--muted);border-left:2px solid var(--rule);padding:0 0 8px 6px;white-space:nowrap}
+.tl-row{min-height:70px}
+.tl-label{grid-column:1;padding-right:28px;display:grid;gap:4px}
+.tl-label b{font-size:30px;font-weight:700;line-height:1.15}
+.tl-label small{font:500 19px/1.25 var(--mono);color:var(--muted)}
+.tl-row.hot .tl-label b{color:var(--maroon)}
+.tl-bar{height:52px;border-radius:10px;background:#dcd8cf}
+.tl-row.hot .tl-bar{background:var(--maroon)}
+.tl-note{font-size:32px;line-height:1.45;max-width:1500px;margin-top:auto}
+
+/* glance */
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:10px}
+.glance figure{margin:0;display:flex;flex-direction:column;gap:18px}
+.glance img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px;border:2px solid var(--rule);background:#ddd}
+.glance .l{font:500 24px/1 var(--mono);color:var(--maroon)}
+.glance h3{margin:0;font-size:38px;line-height:1.1;font-weight:750}
+.glance p{font-size:28px;line-height:1.35;color:var(--muted)}
+
+/* concept */
+.concept{padding:72px 96px;display:grid;grid-template-columns:1.25fr 1fr;gap:72px;align-items:center}
+.concept .shot{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.18);border:2px solid var(--rule)}
+.concept .meta{display:flex;flex-direction:column;gap:28px}
+.concept .letter{font:800 160px/0.8 var(--sans);color:var(--maroon);letter-spacing:-.04em}
+.concept h2{font-size:64px}
+.concept .idea{font-size:34px;line-height:1.35;color:var(--muted)}
+.concept ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.concept li{font-size:29px;line-height:1.35;padding-left:34px;position:relative}
+.concept li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:14px;border-radius:3px;background:var(--maroon)}
+.concept .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:2px solid var(--rule);padding-top:22px}
+.concept .pair b{display:block;font:500 20px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.concept .pair span{font-size:27px;line-height:1.3}
+
+/* compare */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:27px;line-height:1.3;margin-top:4px}
+.cmp th,.cmp td{padding:16px 20px;text-align:left;vertical-align:top;border-bottom:2px solid var(--rule)}
+.cmp thead th{font:500 22px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--maroon);border-bottom:3px solid var(--ink)}
+.cmp tbody th{font-weight:700;width:300px;color:var(--ink)}
+.cmp tbody td{color:#2e2c2a}
+
+/* questions */
+.qs{display:grid;gap:26px;margin-top:20px;counter-reset:q}
+.qs div{display:grid;grid-template-columns:110px 1fr;align-items:baseline;font-size:62px;font-weight:750;letter-spacing:-.015em;line-height:1.12}
+.qs div::before{counter-increment:q;content:counter(q);font:500 40px/1 var(--mono);color:var(--sand)}
+
+/* gallery */
+.gal{display:flex;gap:28px;justify-content:center;align-items:flex-start;flex:1;min-height:0}
+.gal figure{margin:0;display:flex;flex-direction:column;gap:12px;align-items:center;min-width:0;flex:1;max-height:100%}
+.gal img{width:100%;height:auto;max-height:620px;object-fit:cover;object-position:top;border-radius:14px;border:2px solid var(--rule)}
+.gal.tall figure{flex:0 0 300px}
+.gal.tall img{max-height:640px}
+.gal figcaption{font:500 22px/1 var(--mono);color:var(--muted)}
+.gal-note{font-size:30px;color:var(--muted)}
+
+/* blank screen */
+.blank{position:fixed;inset:0;background:#000;z-index:5;display:none}
+body.is-blank .blank{display:block}
+.hint{position:fixed;left:16px;bottom:14px;font:500 12px/1.4 var(--mono);color:#888;z-index:6;opacity:0;transition:opacity .3s}
+body:hover .hint{opacity:.8}
+body.preview .hint{display:none}
+</style>
+</head>
+<body>
+<div class="viewport"><div class="stage" id="stage"></div></div>
+<div class="blank" aria-hidden="true"></div>
+<div class="hint">F full screen · ← → also work here · B blank</div>
+<script src="deck.js"></script>
+<script>
+(function(){
+  const deck = window.AGS_DECK;
+  const stage = document.getElementById('stage');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const logo = '<img class="logo" src="assets/ags-horizontal.svg" alt="Arab Global Scholars">';
+  const tpl = {
+    title: (s) => `<section class="slide dark title-slide">${logo}<div style="display:grid;gap:36px"><span class="kicker">${esc(s.kicker)}</span><h1>${esc(s.title)}</h1><p class="sub">${esc(s.sub)}</p></div><p class="foot">${esc(s.foot)}</p></section>`,
+    outcomes: (s) => `<section class="slide"><span class="kicker">${esc(s.kicker)}</span><h2>${esc(s.title)}</h2><div class="cards">${s.items.map((it, n) => `<div class="card"><span class="n">${n + 1}</span><h3>${esc(it.h)}</h3><p>${esc(it.p)}</p></div>`).join('')}</div></section>`,
+    list: (s) => `<section class="slide"><span class="kicker">${esc(s.kicker)}</span><h2>${esc(s.title)}</h2><div class="cards four">${s.items.map((it) => `<div class="card"><h3>${esc(it.h)}</h3><p>${esc(it.p)}</p></div>`).join('')}</div>${s.foot ? `<p class="foot">${esc(s.foot)}</p>` : ''}</section>`,
+    timeline: (s) => `<section class="slide"><span class="kicker">${esc(s.kicker)}</span><h2>${esc(s.title)}</h2><div class="tl"><div class="tl-axis"><span style="border:0"></span>${Array.from({ length: 24 }, (_, i) => `<span${(i + 1) % 4 === 0 || i === 0 ? '' : ' style="border-left-color:transparent"'}>${(i + 1) % 4 === 0 || i === 0 ? 'wk ' + (i + 1) : ''}</span>`).join('')}</div>${s.phases.map((p) => `<div class="tl-row${p.hot ? ' hot' : ''}"><div class="tl-label"><b>${esc(p.label)}</b>${p.mark ? `<small>${esc(p.mark)}</small>` : ''}</div><div class="tl-bar" style="grid-column:${p.from + 1} / ${p.to + 2}"></div></div>`).join('')}</div><p class="tl-note">${esc(s.note)}</p></section>`,
+    glance: (s) => `<section class="slide"><span class="kicker">${esc(s.kicker)}</span><h2>${esc(s.title)}</h2><div class="glance">${s.concepts.map((c) => `<figure><img src="${c.img}" alt=""><span class="l">Concept ${c.letter}</span><h3>${esc(c.name)}</h3><p>${esc(c.idea)}</p></figure>`).join('')}</div></section>`,
+    concept: (s) => `<section class="slide concept"><img class="shot" src="${s.img}" alt="Concept ${s.letter} homepage"><div class="meta"><span class="letter">${s.letter}</span><h2>${esc(s.name)}</h2><p class="idea">${esc(s.idea)}</p><ul>${s.watch.map((w) => `<li>${esc(w)}</li>`).join('')}</ul><div class="pair"><div><b>Strongest for</b><span>${esc(s.best)}</span></div><div><b>Trade-off</b><span>${esc(s.tradeoff)}</span></div></div></div></section>`,
+    compare: (s) => `<section class="slide" style="gap:28px"><span class="kicker">${esc(s.kicker)}</span><h2 style="font-size:60px">${esc(s.title)}</h2><table class="cmp"><thead><tr><th></th>${s.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.rows.map((r) => `<tr><th>${esc(r.label)}</th>${r.cells.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`,
+    questions: (s) => `<section class="slide dark"><span class="kicker">${esc(s.kicker)}</span><h2>${esc(s.title)}</h2><div class="qs">${s.items.map((q) => `<div>${esc(q)}</div>`).join('')}</div><p class="foot">${esc(s.foot)}</p></section>`,
+    gallery: (s) => `<section class="slide" style="gap:28px"><span class="kicker">${esc(s.kicker)}</span><h2 style="font-size:60px">${esc(s.title)}</h2><div class="gal${s.tall ? ' tall' : ''}">${s.imgs.map((im) => `<figure><img src="${im.src}" alt="${esc(im.cap)}"><figcaption>${esc(im.cap)}</figcaption></figure>`).join('')}</div><p class="gal-note">${esc(s.note)}</p></section>`,
+  };
+  stage.innerHTML = deck.slides.map((s, i) => tpl[s.kind](s).replace('</section>', `<span class="slide-num">${s.backup ? 'extra' : i + 1}</span></section>`)).join('');
+  const els = [...stage.children];
+  let cur = 0;
+  function show(i) {
+    cur = Math.max(0, Math.min(els.length - 1, i | 0));
+    els.forEach((el, n) => el.classList.toggle('on', n === cur));
+    try { if (!preview) history.replaceState(null, '', '#s' + (cur + 1)); } catch (e) { /* ignore */ }
+  }
+  function fit() {
+    const k = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = `translate(-50%, -50%) scale(${k})`;
+  }
+  const preview = window.parent !== window;
+  if (preview) document.body.classList.add('preview');
+  window.addEventListener('resize', fit); fit();
+  const fromHash = () => { const m = location.hash.match(/^#s(\d+)$/); return m ? +m[1] - 1 : 0; };
+  show(fromHash());
+  window.addEventListener('hashchange', () => show(fromHash()));
+  window.addEventListener('message', (e) => {
+    const d = e.data || {};
+    if (d.type === 'ags-slide') { show(d.i); document.body.classList.toggle('is-blank', !!d.blank); }
+  });
+  // Keys pressed while this window has focus go to the console, so it stays the single source of truth.
+  window.addEventListener('keydown', (e) => {
+    if (preview) return;
+    if (e.key === 'f' || e.key === 'F') {
+      e.preventDefault();
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.();
+      return;
+    }
+    const keys = ['ArrowRight', 'ArrowLeft', 'PageDown', 'PageUp', ' ', 'b', 'B'];
+    if (!keys.includes(e.key)) return;
+    e.preventDefault();
+    if (window.opener && !window.opener.closed) {
+      window.opener.postMessage({ type: 'ags-key', key: e.key }, '*');
+    } else {
+      // Standalone: navigate on its own.
+      if (e.key === 'b' || e.key === 'B') document.body.classList.toggle('is-blank');
+      else show(cur + (['ArrowLeft', 'PageUp'].includes(e.key) ? -1 : 1));
+    }
+  });
+  if (window.opener && !window.opener.closed) window.opener.postMessage({ type: 'ags-slides-ready' }, '*');
+})();
+</script>
+</body>
+</html>
