@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AGS Features and Pages</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://agsinfra.github.io">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: the presenter console's "Show a feature" and "Page finder" views on their own, without
+   slides, screens or timers. Top bar with tabs; letters open the concept page in a new tab. */
+:root{
+  --bg:#f3f2ee;
+  --panel:#ffffff;
+  --sunk:#ebe8e2;
+  --ink:#1c1c1c;
+  --muted:#625e58;
+  --rule:#dcd8d0;
+  --maroon:#661414;
+  --blue:#245a8c;
+  --warn:#9a5b00;
+  --warn-soft:#fbefd9;
+  --sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141312;--panel:#1d1c1a;--sunk:#262421;--ink:#f0ece5;--muted:#aaa39a;--rule:#36332f;
+  --maroon:#e3948a;--blue:#8db9e8;--warn:#f0c070;--warn-soft:#33281a;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141312;--panel:#1d1c1a;--sunk:#262421;--ink:#f0ece5;--muted:#aaa39a;--rule:#36332f;
+  --maroon:#e3948a;--blue:#8db9e8;--warn:#f0c070;--warn-soft:#33281a;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--panel)}
+a{color:var(--blue);text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--panel);border-bottom:1px solid var(--rule)}
+.top-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-block:10px}
+.brand{font-weight:800;letter-spacing:-.01em;font-size:17px;margin-right:auto;display:flex;gap:10px;align-items:baseline}
+.brand small{font:500 12px/1 var(--mono);color:var(--muted);letter-spacing:.04em}
+.btn{border:1px solid var(--rule);background:var(--panel);border-radius:8px;padding:8px 12px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;color:var(--ink);text-decoration:none}
+.btn:hover{background:var(--sunk)}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tab{border:0;background:none;padding:10px 14px;font-weight:600;font-size:14px;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--maroon)}
+.tab kbd{font:500 11px/1 var(--mono);color:var(--muted);margin-left:4px}
+
+.view{padding-block:18px 64px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.search{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--panel);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-block:12px}
+.chip{border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.list{display:grid;gap:10px}
+.qa{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;display:grid;gap:8px;min-width:0}
+.qa h3{margin:0;font-size:17px;line-height:1.35}
+.qa p{margin:0;max-width:78ch}
+.qa .more{color:var(--muted);font-size:14px}
+.tag{font:500 10px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 6px;border-radius:4px;background:var(--sunk);color:var(--muted)}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.lib-item{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0}
+.lib-item span{min-width:0;font-weight:600;font-size:14px}
+.lib-item small{display:block;font:500 10px/1.4 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.abcd{display:flex;gap:4px;flex:none}
+.abcd button,.abcd a{width:32px;height:32px;border-radius:7px;border:1px solid var(--rule);background:var(--sunk);font:600 13px/30px var(--sans);text-align:center;cursor:pointer;color:var(--ink);text-decoration:none;padding:0}
+.abcd a:hover{background:var(--maroon);color:var(--panel);border-color:var(--maroon)}
+.abcd button[disabled]{opacity:.3;cursor:default;background:none}
+/* hover preview of a feature (live page in a scaled frame) */
+.pv{position:fixed;z-index:40;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--rule);border-radius:12px;box-shadow:0 18px 60px rgb(0 0 0/.4);overflow:hidden}
+.pv[hidden]{display:none}
+.pv-head{display:flex;align-items:center;gap:10px;height:46px;padding:0 8px 0 14px;border-bottom:1px solid var(--rule);flex:none}
+.pv-title{margin-right:auto;min-width:0;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-title small{font:500 11px/1 var(--mono);color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-left:8px}
+.pv-head .btn{padding:5px 10px;font-size:13px}
+.pv-x{width:30px;height:30px;border-radius:7px;border:1px solid var(--rule);background:var(--sunk);cursor:pointer;font-size:18px;line-height:1;padding:0;flex:none}
+.pv-x:hover{background:var(--maroon);border-color:var(--maroon);color:var(--panel)}
+.pv-body{position:relative;flex:1;overflow:hidden;background:#fff}
+.pv-body iframe{position:absolute;top:0;left:0;width:1440px;border:0;transform-origin:0 0}
+.pv-load{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:var(--sunk);color:var(--muted);font:500 12px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.pv-load[hidden]{display:none}
+.grp{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.keys{font-size:14px;color:var(--muted)}
+.keys kbd{font:500 12px/1 var(--mono);border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;padding:2px 6px;background:var(--panel);color:var(--ink)}
+.empty{color:var(--muted);padding:20px 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row gut">
+    <div class="brand">AGS features and pages <small>4 concepts</small></div>
+  </div>
+  <nav class="tabs gut" role="tablist" aria-label="Views">
+    <button class="tab" role="tab" id="t-library" aria-selected="true" aria-controls="v-library" data-view="library">Show a feature <kbd>L</kbd></button>
+    <button class="tab" role="tab" id="t-pages" aria-selected="false" aria-controls="v-pages" data-view="pages">Page finder <kbd>P</kbd></button>
+  </nav>
+</header>
+
+<main class="gut">
+  <section class="view" id="v-library" role="tabpanel" aria-labelledby="t-library">
+    <p class="keys">Opens the feature in a new tab in the concept you press, already signed in as the role shown. Rest the pointer on a letter to preview the live page.</p>
+    <div id="lib"></div>
+  </section>
+
+  <section class="view" id="v-pages" role="tabpanel" aria-labelledby="t-pages" hidden>
+    <input class="search" id="pg-q" type="search" placeholder="Find any page, e.g. nominations, verification, podcast" autocomplete="off" aria-label="Find a page">
+    <div class="chips" id="pg-areas"></div>
+    <div class="list" id="pg-list"></div>
+  </section>
+</main>
+
+<div class="pv" id="pv" role="dialog" aria-labelledby="pv-title" hidden>
+  <div class="pv-head">
+    <div class="pv-title" id="pv-title"></div>
+    <a class="btn" id="pv-open" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
+    <button class="pv-x" type="button" id="pv-x" aria-label="Close preview">×</button>
+  </div>
+  <div class="pv-body" id="pv-body"><iframe id="pv-frame" title="Live preview of the feature" tabindex="-1"></iframe><div class="pv-load" id="pv-load"><span id="pv-load-msg">Loading live page…</span><button class="btn" type="button" id="pv-retry" hidden>Retry</button></div></div>
+</div>
+
+<script src="deck.js"></script>
+<script src="finder.js"></script>
+<script>
+(function () {
+  const D = window.AGS_DECK, F = window.AGS_FINDER || [];
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('ags-explore-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('ags-explore-' + k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } },
+  };
+
+  // ── Views (the hash wins over the remembered tab, so #pages links straight to the finder)
+  const VIEWS = ['library', 'pages'];
+  function setView(v, push) {
+    if (!VIEWS.includes(v)) v = 'library';
+    document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.view === v)));
+    document.querySelectorAll('.view').forEach((s) => { s.hidden = s.id !== 'v-' + v; });
+    if (v !== 'library') pvClose();
+    if (v === 'pages' && push) $('pg-q').focus();
+    store.set('view', v);
+    if (push) { try { history.replaceState(null, '', '#' + v); } catch (e) { /* file:// or sandbox */ } }
+  }
+  document.querySelector('.tabs').addEventListener('click', (e) => { const t = e.target.closest('.tab'); if (t) setView(t.dataset.view, true); });
+  window.addEventListener('hashchange', () => setView(location.hash.slice(1)));
+
+  // ── Show a feature
+  const LETTERS = ['A', 'B', 'C', 'D'];
+  const ROLE_NAME = { visitor: 'public', member: 'as Affiliate Member', fellow: 'as Fellow', partner: 'as Partner', admin: 'as Secretariat' };
+  function libUrl(item, L) {
+    const p = item.paths[L];
+    if (p == null) return null;
+    let base = D.concepts[L];
+    if (item.lang === 'ar') base = base.replace(/\/en$/, '/ar');
+    const [path, q] = p.split('?');
+    const params = new URLSearchParams(q || '');
+    params.set('pv-role', item.role || 'visitor');
+    return base + (path ? '/' + path : '') + '?' + params.toString();
+  }
+  const groups = [...new Set(D.library.map((x) => x.group))];
+  $('lib').innerHTML = groups.map((g) => `<div class="grp">${esc(g)}</div><div class="lib">${D.library.map((x, i) => x.group !== g ? '' : `<div class="lib-item"><span>${esc(x.label)}<small>${esc(ROLE_NAME[x.role] || 'public')}${x.lang === 'ar' ? ' · Arabic' : ''}</small></span><div class="abcd">${LETTERS.map((L) => { const u = libUrl(x, L); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener" data-lib="${i}" data-c="${L}" aria-label="${esc(x.label)} in concept ${L}">${L}</a>` : `<button type="button" disabled aria-label="${esc(x.label)}: not in concept ${L}">${L}</button>`; }).join('')}</div></div>`).join('')}</div>`).join('');
+  $('lib').addEventListener('click', (e) => { if (e.target.closest('a[data-lib]')) pvClose(); });
+
+  // ── Hover preview: the live page in a scaled 1440px frame beside the card. The frame is
+  // cross-site, so the browser gives it its own storage; its pv-role sign-in does not leak into tabs.
+  const PV_W = 1440, PV_HEAD = 46, PV_GAP = 10, PV_EDGE = 16;
+  const pv = $('pv'), pvLoad = $('pv-load');
+  let pvFrame = $('pv-frame');
+  let pvBtn = null, pvOpenT = 0, pvCloseT = 0, pvSlowT = 0;
+  function pvShow(btn) {
+    const item = D.library[+btn.dataset.lib], L = btn.dataset.c, url = libUrl(item, L);
+    if (!url) return;
+    pvBtn = btn;
+    $('pv-title').innerHTML = `${esc(item.label)} · Concept ${L}<small>${esc(ROLE_NAME[item.role] || '')}${item.lang === 'ar' ? ' · Arabic' : ''}</small>`;
+    $('pv-open').href = url;
+    const card = btn.closest('.lib-item').getBoundingClientRect();
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const right = vw - card.right - PV_GAP - PV_EDGE, left = card.left - PV_GAP - PV_EDGE;
+    let w = Math.min(1040, Math.max(right, left)), h = Math.min(vh - 2 * PV_EDGE, 900), x, y;
+    if (w >= 480) {
+      x = right >= left ? card.right + PV_GAP : card.left - PV_GAP - w;
+      y = Math.max(PV_EDGE, Math.min(card.top + card.height / 2 - h / 2, vh - PV_EDGE - h));
+    } else {
+      // Narrow window: full width, above or below the card, whichever has more room.
+      w = vw - 2 * PV_EDGE; x = PV_EDGE;
+      const below = vh - card.bottom - PV_GAP - PV_EDGE, above = card.top - PV_GAP - PV_EDGE;
+      h = Math.min(900, Math.max(below, above, 240));
+      y = below >= above ? card.bottom + PV_GAP : Math.max(PV_EDGE, card.top - PV_GAP - h);
+    }
+    Object.assign(pv.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+    const scale = (w - 2) / PV_W;
+    pvFrame.style.transform = `scale(${scale})`;
+    pvFrame.style.height = Math.ceil((h - 2 - PV_HEAD) / scale) + 'px';
+    if (pvFrame.dataset.src !== url) pvLoadUrl(url);
+    pv.hidden = false;
+  }
+  // Ready = the concept's first message from inside the frame (claude/review/presenterBoot.ts
+  // reportFrame), or the load event, whichever comes first.
+  function pvLoadUrl(url) {
+    const fresh = pvFrame.cloneNode(false);
+    fresh.removeAttribute('src');
+    fresh.addEventListener('load', () => { if (fresh === pvFrame) pvReady(); });
+    pvFrame.replaceWith(fresh);
+    pvFrame = fresh;
+    pvFrame.dataset.src = url;
+    $('pv-load-msg').textContent = 'Loading live page…';
+    $('pv-retry').hidden = true;
+    pvLoad.hidden = false;
+    clearTimeout(pvSlowT);
+    pvSlowT = setTimeout(() => {
+      $('pv-load-msg').textContent = 'Taking longer than usual';
+      $('pv-retry').hidden = false;
+    }, 6000);
+    pvFrame.src = url;
+  }
+  function pvReady() { clearTimeout(pvSlowT); pvLoad.hidden = true; }
+  window.addEventListener('message', (e) => {
+    if (e.source === pvFrame.contentWindow && e.data && e.data.type === 'ags-presenter-frame') pvReady();
+  });
+  $('pv-retry').addEventListener('click', () => pvLoadUrl(pvFrame.dataset.src));
+  function pvClose() {
+    clearTimeout(pvOpenT); clearTimeout(pvCloseT); pvOpenT = pvCloseT = 0;
+    pv.hidden = true; pvBtn = null;
+  }
+  const inBox = (el, e) => { const r = el.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
+  $('lib').addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const b = e.target.closest('a[data-lib]');
+    if (!b || (b === pvBtn && !pv.hidden)) return;
+    clearTimeout(pvOpenT);
+    // A short rest before opening, so passing over letters on the way to a click does not load pages.
+    pvOpenT = setTimeout(() => pvShow(b), pv.hidden ? 350 : 200);
+  });
+  $('lib').addEventListener('pointerout', (e) => {
+    const b = e.target.closest('a[data-lib]');
+    if (b && !b.contains(e.relatedTarget)) { clearTimeout(pvOpenT); pvOpenT = 0; }
+  });
+  // The pointer may cross the gap between the card and the preview. While it is inside the
+  // frame this page gets no pointer events, so the preview stays open.
+  document.addEventListener('pointermove', (e) => {
+    if (pv.hidden || e.pointerType !== 'mouse') return;
+    const card = pvBtn && pvBtn.closest('.lib-item');
+    if (inBox(pv, e) || (card && inBox(card, e))) { clearTimeout(pvCloseT); pvCloseT = 0; }
+    else if (!pvCloseT) pvCloseT = setTimeout(pvClose, 300);
+  });
+  document.documentElement.addEventListener('pointerleave', () => { if (!pv.hidden && !pvCloseT) pvCloseT = setTimeout(pvClose, 300); });
+  $('pv-x').addEventListener('click', pvClose);
+  $('pv-open').addEventListener('click', () => setTimeout(pvClose, 0));
+  window.addEventListener('resize', pvClose);
+
+  // ── Page finder
+  let pgArea = 'all';
+  const AREA = { public: 'Public', member: 'Affiliate area', portal: 'Fellow portal', governance: 'Governance', partner: 'Partner', admin: 'Secretariat' };
+  const SRC = { sow: 'Scope of work', bylaws: 'Bylaws', nice: 'Nice to have' };
+  $('pg-areas').innerHTML = [['all', 'All'], ...Object.entries(AREA)].map(([k, v]) => `<button class="chip" type="button" data-area="${k}" aria-pressed="${k === 'all'}">${esc(v)}</button>`).join('');
+  $('pg-areas').addEventListener('click', (e) => { const t = e.target.closest('.chip'); if (!t) return; pgArea = t.dataset.area; [...$('pg-areas').children].forEach((c) => c.setAttribute('aria-pressed', String(c === t))); renderPages(); });
+  $('pg-q').addEventListener('input', renderPages);
+  function renderPages() {
+    const words = $('pg-q').value.toLowerCase().split(/\s+/).filter(Boolean);
+    const named = (x) => words.length && words.every((w) => (x.name + ' ' + x.id).toLowerCase().includes(w)) ? 0 : 1;
+    const rows = F.filter((x) => (pgArea === 'all' || x.area === pgArea) && words.every((w) => (x.name + ' ' + x.id + ' ' + x.why + ' ' + x.sow.join(' ') + ' ' + x.bylaws.join(' ')).toLowerCase().includes(w)))
+      .map((x, i) => [x, i]).sort((a, b) => named(a[0]) - named(b[0]) || a[1] - b[1]).map((p) => p[0]);
+    $('pg-list').innerHTML = rows.length ? rows.slice(0, 60).map((x) => `<article class="qa"><div class="row"><span class="tag">${esc(AREA[x.area] || x.area)}</span><span class="tag">${esc(SRC[x.source] || x.source)}</span>${x.milestone ? `<span class="tag">Milestone ${x.milestone}</span>` : ''}</div><h3>${esc(x.name)}</h3><p>${esc(x.why)}</p>${(x.sow.length || x.bylaws.length) ? `<p class="more">${esc([...x.sow, ...x.bylaws].join(' · '))}</p>` : ''}${Object.keys(x.notes).length ? `<p class="more">${Object.entries(x.notes).map(([k, v]) => esc(k + ': ' + v)).join(' · ')}</p>` : ''}<div class="row abcd">${LETTERS.map((L) => x.links[L] ? `<a href="${esc(x.links[L].url)}" target="_blank" rel="noopener" title="Open in concept ${L}${x.links[L].exact ? '' : ' (nearest page)'}">${L}</a>` : `<button type="button" disabled>${L}</button>`).join('')}</div></article>`).join('') + (rows.length > 60 ? `<p class="empty">${rows.length - 60} more. Narrow the search.</p>` : '') : '<p class="empty">No page matches.</p>';
+  }
+  renderPages();
+
+  // ── Keys
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'Escape' && !pv.hidden) { e.preventDefault(); pvClose(); return; }
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
+    if (typing) { if (e.key === 'Escape') document.activeElement.blur(); return; }
+    const k = e.key.toLowerCase();
+    if (k === 'l') { e.preventDefault(); setView('library', true); }
+    else if (k === 'p') { e.preventDefault(); setView('pages', true); }
+  });
+
+  // ── Start
+  setView(location.hash.slice(1) || store.get('view', 'library'));
+})();
+</script>
+</body>
+</html>
