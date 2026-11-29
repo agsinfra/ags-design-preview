@@ -1,0 +1,62 @@
+:root{
+  --ground:#f4f4f1;--paper:#fff;--tint:#faf9f6;--ink:#1c1c1c;--muted:#5c5955;--faint:#8a867f;--rule:#dcdad5;--soft-rule:#ecebe7;
+  --maroon:#661414;--maroon-tint:#f6eaea;--cream:#fbf3e3;--sand:#e3c28f;
+  --frame:"Hanken Grotesk",system-ui,sans-serif;--arabic:"Noto Kufi Arabic",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 .9375rem/1.5 var(--frame);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #2a6fb5;outline-offset:2px;border-radius:4px}
+[lang="ar"]{font-family:var(--arabic);font-weight:500}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+.top-in{display:flex;align-items:center;gap:16px 24px;min-height:64px;padding:8px clamp(16px,3vw,32px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand img{height:40px;width:auto}
+.brand b{font-size:1.0625rem;font-weight:700;letter-spacing:-.01em;padding-left:12px;border-left:1px solid var(--rule);line-height:40px}
+.top .ask-mini{margin-left:auto}
+
+/* Controls */
+.search{position:relative;flex:1 1 260px;max-width:440px}
+.search input{width:100%;min-height:42px;padding:0 12px 0 40px;border:1px solid var(--rule);border-radius:10px;background:var(--tint);font-size:.9375rem}
+.search input:focus{outline:none;border-color:var(--ink);background:var(--paper)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.seg{display:inline-flex;background:var(--tint);border:1px solid var(--rule);border-radius:10px;padding:3px;flex:none}
+.seg button{border:0;background:none;min-height:32px;padding:0 12px;border-radius:7px;font-weight:600;font-size:.8125rem;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg button[lang="ar"]{font-family:var(--arabic);font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 14px;border-radius:9px;font-weight:600;font-size:.875rem;text-decoration:none;border:1px solid var(--rule);background:var(--paper);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.maroon{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.btn.maroon:hover{filter:brightness(1.15)}
+.btn[lang="ar"]{font-family:var(--arabic);font-weight:500}
+
+/* Concept letter */
+.l{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:6px;font:700 .75rem/1 var(--frame);border:1px solid}
+.l-1{background:#fff;color:var(--maroon);border-color:var(--maroon)}
+.l-2{background:#121212;color:#f6f5f2;border-color:#121212}
+.l-3{background:var(--cream);color:var(--maroon);border-color:#dcc89f}
+.l-4{background:#1c1c1c;color:var(--sand);border-color:var(--sand)}
+
+/* A B C D link chips */
+.chips{display:flex;gap:5px;flex:none}
+.cl{display:inline-grid;place-items:center;width:34px;height:32px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);text-decoration:none;font:700 .8125rem/1 var(--frame);transition:background .15s,color .15s,border-color .15s}
+.cl:hover{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.cl.part{border-style:dashed}
+.cl.none{color:#c4c0b9;background:transparent;border-color:var(--soft-rule);cursor:not-allowed}
+
+/* Page rows */
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid var(--soft-rule)}
+.prow:last-child{border-bottom:0}
+.prow b{display:block;font-weight:600;font-size:.9375rem;line-height:1.35}
+.prow p{margin:2px 0 0;font-size:.8125rem;line-height:1.45;color:var(--muted)}
+.more-btn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:0;background:none;padding:6px 0;font-weight:600;font-size:.8125rem;color:var(--maroon);cursor:pointer}
+.more-btn:hover{text-decoration:underline}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.75rem;color:var(--muted);margin:0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .cl{width:22px;height:20px;font-size:.625rem;pointer-events:none}
+.empty{color:var(--muted);padding:24px 0;margin:0}
+.ext::after{content:" ↗";font-weight:400}
